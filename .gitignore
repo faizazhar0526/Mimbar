@@ -1,0 +1,9 @@
+# Tandatangan digital APK. Jangan sekali-kali dimuat naik.
+*.jks
+*.keystore
+*.p12
+kata-laluan*
+kunci*/
+lineage.bin
+*.apk
+__pycache__/
