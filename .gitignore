@@ -7,3 +7,5 @@ kunci*/
 lineage.bin
 *.apk
 __pycache__/
+sumber/android/web/
+sumber/android/keluar/

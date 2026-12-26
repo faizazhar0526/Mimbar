@@ -67,9 +67,9 @@ const MOD_DATA = './data/';
 const SUMBER_APK = '';
 const alamatGithub = v => {                       // terima nama pengguna GitHub atau alamat laman *.github.io
   v = String(v || '').trim().replace(/\/+$/, '');
-  if (/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(v)) return `https://${v.toLowerCase()}.github.io/mimbar/data/`;
+  if (/^[a-z\d](?:[a-z\d-]{0,37}[a-z\d])?$/i.test(v)) return `https://${v.toLowerCase()}.github.io/Mimbar/data/`;
   const m = v.match(/^(?:https:\/\/)?([a-z\d][a-z\d-]{0,38})\.github\.io(?:\/([\w.-]+))?(?:\/data)?$/i);
-  return m ? `https://${m[1].toLowerCase()}.github.io/${m[2] || 'mimbar'}/data/` : '';
+  return m ? `https://${m[1].toLowerCase()}.github.io/${m[2] || 'Mimbar'}/data/` : '';
 };
 function sumberData() {
   if (MOD_DATA !== 'apk') return MOD_DATA;

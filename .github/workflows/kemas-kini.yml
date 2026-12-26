@@ -1,8 +1,10 @@
 # Mengemas kini data Mimbar dan menerbitkan apps di GitHub Pages.
-# Berjalan: 6.23 petang (Isnin hingga Jumaat, waktu Malaysia), setiap kali fail diubah, atau apabila butang "Run workflow" ditekan.
+# Berjalan Isnin hingga Jumaat (waktu Malaysia): kira-kira setiap jam 9.47 pagi hingga 4.47 petang, dan 6.23 petang selepas pasaran tutup.
+# Juga setiap kali fail diubah, atau apabila butang "Run workflow" ditekan.
 name: Kemas kini Mimbar
 on:
   schedule:
+    - cron: '47 1-4,6-8 * * 1-5'
     - cron: '23 10 * * 1-5'
   push:
     branches: [main]
@@ -41,7 +43,7 @@ jobs:
           git config user.email 'mimbar-bot@users.noreply.github.com'
           git add data/syariah.json data/saham.json
           git diff --cached --quiet && echo 'Tiada data baharu.' && exit 0
-          git commit -m "Data $(TZ=Asia/Kuala_Lumpur date +%F)"
+          git commit -m "Data $(TZ=Asia/Kuala_Lumpur date +'%F %H:%M')"
           git pull --rebase origin main
           git push
       - name: Susun laman

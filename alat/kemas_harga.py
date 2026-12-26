@@ -1,4 +1,4 @@
-"""Kemas kini harga harian Mimbar.
+"""Kemas kini harga Mimbar (setiap jam semasa pasaran dibuka, dan sekali selepas tutup).
 
 Baca   : data/kewangan.csv (angka laporan kewangan, disunting oleh manusia setiap suku) dan data/saham.json (keadaan semasa)
 Tulis  : data/saham.json
@@ -15,6 +15,7 @@ DATA = AKAR / 'data'
 TEMPOH = [30, 91, 182, 365, 1826]          # 1, 3, 6 bulan, 1 dan 5 tahun, dalam hari
 MIN_JAYA = 0.7                              # sekurang-kurangnya 70% syarikat mesti berjaya
 LOMPAT = 0.40                               # perubahan sehari melebihi 40% ditahan sehingga hari berikutnya
+NISBAH_BONUS = [1/10, 1/5, 1/4, 1/3, 1/2, 3/5]   # pecahan atau bonus besar yang kadangkala tidak dilaraskan oleh Yahoo
 BEZA_ASAS = 0.05                            # harga Yahoo pada tarikh asas mesti dalam 5% daripada harga dalam kewangan.csv
 
 
@@ -49,12 +50,36 @@ def sejarah_yahoo(kod, mula):
     raise ValueError(ralat)
 
 
-def kira(b, sej, hari_ini):
+def laras_bonus(ok, sej, hari_ini):
+    """Betulkan bonus atau pecahan yang Yahoo terlepas: harga jatuh lebih 38% dalam sehari, hampir tepat dengan nisbah mudah seperti 1/2.
+
+    Kejatuhan dalam 5 hari terakhir tidak disentuh, kerana ia mungkin kejatuhan sebenar. Pulangkan (harga dilaraskan, [(tarikh, nisbah)]).
+    """
+    pecah, jumpa, f, keluar = [x[0] for x in sej if x[5] > 0], [], 1.0, []
+    for i in range(len(ok) - 1, -1, -1):              # dari terbaharu ke terlama
+        x = ok[i]
+        keluar.append((x[0], x[1] * f, x[2] * f, x[3] * f, x[4], x[5]))
+        if i == 0:
+            break
+        r = x[3] / ok[i - 1][3]
+        if r > 0.62 or (hari_ini - x[0]).days <= 5 or any(abs((x[0] - t).days) <= 5 for t in pecah):
+            continue
+        n = min(NISBAH_BONUS, key=lambda n: abs(r / n - 1))
+        if abs(r / n - 1) <= 0.08:
+            f *= n
+            jumpa.append((x[0], n))
+    return keluar[::-1], jumpa
+
+
+def kira(b, sej, hari_ini, buka=False):
     """Bina satu rekod syarikat daripada baris kewangan.csv dan sejarah harga. ValueError jika data meragukan."""
     ok = [x for x in sej if x[0] <= hari_ini and all(math.isfinite(v) and v > 0 for v in x[1:4]) and x[2] <= x[1]]
     ok = [x for x in ok if x[4] > 0]                  # hari tanpa dagangan tidak dikira
     if len(ok) < 10:
         raise ValueError('sejarah harga terlalu pendek')
+    ok, bonus = laras_bonus(ok, sej, hari_ini)
+    for t, n in bonus:
+        print(f'{b["singkatan"]}: bonus/pecahan 1:{1 / n:.2f} pada {t} dilaraskan')
     akhir = ok[-1]
     if (hari_ini - akhir[0]).days > 30:
         raise ValueError(f'harga terakhir {akhir[0]}, terlalu lama')
@@ -67,6 +92,9 @@ def kira(b, sej, hari_ini):
     for x in sej:
         if x[5] > 0 and x[0] > t_asas:
             faktor *= x[5]
+    for t, n in bonus:
+        if t > t_asas:
+            faktor /= n
     dulu = [x for x in ok if x[0] <= t_asas]
     if not dulu:
         raise ValueError('tiada harga pada tarikh asas')
@@ -80,7 +108,8 @@ def kira(b, sej, hari_ini):
         asal = [x for x in ok if x[0] <= sasar]
         sen.append(0 if asal else 1)                  # 1 = disenaraikan selepas tarikh itu, jadi kira sejak penyenaraian
         p.append(round((akhir[3] / (asal[-1] if asal else ok[0])[3] - 1) * 100, 2))
-    sebulan = [x for x in ok if x[0] > akhir[0] - dt.timedelta(days=30)] or ok[-1:]
+    penuh = ok[:-1] if buka and akhir[0] == hari_ini else ok      # julat hari ini belum lengkap semasa pasaran dibuka
+    sebulan = [x for x in penuh if x[0] > akhir[0] - dt.timedelta(days=30)] or penuh[-1:]
     julat = sum((x[1] - x[2]) / x[2] for x in sebulan) / len(sebulan) * 100
 
     n = lambda k: nombor(b[k])
@@ -91,15 +120,18 @@ def kira(b, sej, hari_ini):
             'p': p, 'sen': sen, 'julat': round(julat, 2), 't': akhir[0].isoformat()}
 
 
-def utama(ambil=sejarah_yahoo, hari_ini=None, jeda=0.4):
-    hari_ini = hari_ini or (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)).date()
+def utama(ambil=sejarah_yahoo, hari_ini=None, jeda=0.4, buka=None):
+    kini = dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=8)      # waktu Malaysia
+    if buka is None:
+        buka = hari_ini is None and kini.weekday() < 5 and 9 <= kini.hour < 17 or hari_ini is None and kini.weekday() < 5 and kini.hour == 17 and kini.minute < 20
+    hari_ini = hari_ini or kini.date()
     lama = json.loads((DATA / 'saham.json').read_text(encoding='utf-8'))
     dulu = {c['kod']: c for c in lama['syarikat']}
     hasil, gagal = [], []
     kew = baca_kewangan()
     for b in kew:
         try:
-            hasil.append(kira(b, ambil(b['kod'], hari_ini - dt.timedelta(days=1826 + 20)), hari_ini))
+            hasil.append(kira(b, ambil(b['kod'], hari_ini - dt.timedelta(days=1826 + 20)), hari_ini, buka))
         except (ValueError, KeyError, TypeError) as e:
             gagal.append((b['singkatan'], b['kod'], str(e)))
             if b['kod'] in dulu:
@@ -111,11 +143,11 @@ def utama(ambil=sejarah_yahoo, hari_ini=None, jeda=0.4):
         sys.exit(f'Hanya {jaya} daripada {len(kew)} syarikat berjaya. Data lama dikekalkan.')
     segar = [c['t'] for c in hasil if c['kod'] not in {g[1] for g in gagal}]
     tarikh = max(set(segar), key=lambda t: (segar.count(t), t))
-    baharu = {'versi': 1, 'jenis': 'saham', 'tarikh': tarikh, 'dikemas': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'sumber': 'Yahoo Finance',
+    baharu = {'versi': 1, 'jenis': 'saham', 'tarikh': tarikh, 'semasa': buka and tarikh == hari_ini.isoformat(), 'dikemas': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'sumber': 'Yahoo Finance',
               'kewangan': {'sumber': 'TradingView', 'tarikh': max(b['tarikh_asas'].strip() for b in kew)}, 'syarikat': hasil}
     if tarikh < lama['tarikh']:
         sys.exit(f'Harga Yahoo ({tarikh}) lebih lama daripada data semasa ({lama["tarikh"]}). Data lama dikekalkan.')
-    if baharu['syarikat'] == lama['syarikat'] and tarikh == lama['tarikh']:
+    if baharu['syarikat'] == lama['syarikat'] and tarikh == lama['tarikh'] and baharu['semasa'] == lama.get('semasa', False):
         print('Tiada perubahan harga.')
         return
     sementara = DATA / 'saham.json.baharu'
