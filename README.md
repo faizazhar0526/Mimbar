@@ -7,6 +7,8 @@ Panduan dan pendidikan pelaburan patuh syariah (BM / English). Projek universiti
 | Data | Fail | Siapa kemas kini | Bila |
 |---|---|---|---|
 | Harga, trend, turun naik, P/E, hasil dividen, modal pasaran | `data/saham.json` | Automatik | Isnin hingga Jumaat, kira-kira setiap jam semasa pasaran dibuka dan 6.23 petang |
+| Harga ETF dan REIT patuh syariah | `data/dana.json` (`kaunter`) | Automatik | Sama seperti saham |
+| Senarai ETF, REIT, unit trust, PRS dan yuran ETF | `data/dana.json` | Anda sunting | Apabila SC menerbitkan senarai baharu |
 | Senarai patuh syariah SC | `data/syariah.json` | Anda muat naik satu PDF | Mei dan November |
 | Untung, hutang, aliran tunai, pertumbuhan | `data/kewangan.csv` | Anda sunting jadual | Setiap suku tahun |
 

@@ -23,6 +23,7 @@ jobs:
     outputs:
       sc: ${{ steps.sc.outcome }}
       harga: ${{ steps.harga.outcome }}
+      dana: ${{ steps.dana.outcome }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -37,11 +38,15 @@ jobs:
         id: harga
         continue-on-error: true
         run: python alat/kemas_harga.py
+      - name: Ambil harga ETF dan REIT
+        id: dana
+        continue-on-error: true
+        run: python alat/kemas_dana.py
       - name: Simpan data
         run: |
           git config user.name 'mimbar-bot'
           git config user.email 'mimbar-bot@users.noreply.github.com'
-          git add data/syariah.json data/saham.json
+          git add data/syariah.json data/saham.json data/dana.json
           git diff --cached --quiet && echo 'Tiada data baharu.' && exit 0
           git commit -m "Data $(TZ=Asia/Kuala_Lumpur date +'%F %H:%M')"
           git pull --rebase origin main
@@ -50,7 +55,7 @@ jobs:
         run: |
           mkdir -p _laman/data
           cp -r web/. _laman/
-          cp data/syariah.json data/saham.json _laman/data/
+          cp data/syariah.json data/saham.json data/dana.json _laman/data/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _laman
@@ -70,5 +75,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          echo "Senarai SC: ${{ needs.data.outputs.sc }}; harga: ${{ needs.data.outputs.harga }}"
-          test "${{ needs.data.outputs.sc }}" = success && test "${{ needs.data.outputs.harga }}" = success
+          echo "Senarai SC: ${{ needs.data.outputs.sc }}; harga: ${{ needs.data.outputs.harga }}; dana: ${{ needs.data.outputs.dana }}"
+          test "${{ needs.data.outputs.sc }}" = success && test "${{ needs.data.outputs.harga }}" = success && test "${{ needs.data.outputs.dana }}" = success

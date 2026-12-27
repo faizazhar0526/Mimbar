@@ -51,12 +51,26 @@ function semakSaham(d) {
     return '';
   } catch (e) { return 'bentuk'; }
 }
-const SEMAK = {syariah: semakSyariah, saham: semakSaham};
+function semakDana(d) {
+  try {
+    if (d.versi !== 1 || d.jenis !== 'dana') return 'versi';
+    if (!SAH.tarikh(d.tarikh) || !SAH.masa(d.dikemas) || !SAH.nama(d.sumber) || !SAH.nama(d.senarai.sumber) || !SAH.tarikh(d.senarai.tarikh)) return 'tarikh';
+    if (d.kaunter.length < 5 || d.ut.length < 150 || d.prs.length < 10) return 'jumlah';
+    const nampak = new Set(), sekali = k => !nampak.has(k) && !!nampak.add(k), J = ['', 'tunai', 'sukuk', 'campuran', 'ekuiti', 'reit', 'emas'], tiada = (v, f) => v === null || f(v);
+    for (const k of d.kaunter) if (!/^\d{4}(EA|SS)?$/.test(k.kod) || !sekali(k.kod) || !SAH.nama(k.nama) || !['etf', 'reit'].includes(k.j) || !k.jejak.every(SAH.nama) || k.jejak.length !== 2 || ![3, 4, 5].includes(k.aras)
+      || !tiada(k.harga, v => SAH.no(v) && v > 0) || !tiada(k.yuran, v => SAH.no(v) && v >= 0 && v < 10) || !tiada(k.sig, v => SAH.no(v) && v >= 0 && v < 300) || !tiada(k.dy, v => SAH.no(v) && v >= 0) || !tiada(k.t, SAH.tarikh)
+      || (k.harga !== null && (!k.t || k.p.length !== 5 || !k.p.every(SAH.no) || k.sen.length !== 5))) return 'kaunter ' + k.kod;
+    for (const x of d.ut) if (!Number.isInteger(x[0]) || !sekali('u' + x[0]) || !SAH.nama(x[1]) || !SAH.nama(x[2]) || !J.includes(x[3])) return 'dana ' + x[0];
+    for (const x of d.prs) if (!Number.isInteger(x[0]) || !sekali('p' + x[0]) || !SAH.nama(x[1]) || !SAH.nama(x[2]) || !/^[gmcl]$/.test(x[3]) || !J.includes(x[4])) return 'prs ' + x[0];
+    return '';
+  } catch (e) { return 'bentuk'; }
+}
+const SEMAK = {syariah: semakSyariah, saham: semakSaham, dana: semakDana};
 
 // ---------- pilih yang paling baharu
 const lebihBaharu = (a, b) => a.tarikh !== b.tarikh ? a.tarikh > b.tarikh : Date.parse(a.dikemas) > Date.parse(b.dikemas);
 const DATA = {...DATA_ASAL};
-for (const j of ['syariah', 'saham']) try {
+for (const j of ['syariah', 'saham', 'dana']) try {
   const d = JSON.parse(localStorage.getItem('mimbar-' + j) || 'null');
   if (d && !SEMAK[j](d) && lebihBaharu(d, DATA[j])) DATA[j] = d;
 } catch (e) {}
@@ -78,7 +92,7 @@ function sumberData() {
 async function muatTurun() {                      // {baharu: [...], ralat: '', ditolak: [...]}
   const u = sumberData(), h = {baharu: [], ditolak: [], ralat: ''};
   if (!u) return {...h, ralat: 'sumber'};
-  for (const j of ['syariah', 'saham']) try {
+  for (const j of ['syariah', 'saham', 'dana']) try {
     const r = await fetch(u + j + '.json', {cache: 'no-cache', credentials: 'omit'});
     if (!r.ok) { h.ralat = 'http ' + r.status; continue; }
     const d = await r.json(), s = SEMAK[j](d);
