@@ -59,7 +59,7 @@ function semakDana(d) {
     const nampak = new Set(), sekali = k => !nampak.has(k) && !!nampak.add(k), J = ['', 'tunai', 'sukuk', 'campuran', 'ekuiti', 'reit', 'emas'], tiada = (v, f) => v === null || f(v);
     for (const k of d.kaunter) if (!/^\d{4}(EA|SS)?$/.test(k.kod) || !sekali(k.kod) || !SAH.nama(k.nama) || !['etf', 'reit'].includes(k.j) || !k.jejak.every(SAH.nama) || k.jejak.length !== 2 || ![3, 4, 5].includes(k.aras)
       || !tiada(k.harga, v => SAH.no(v) && v > 0) || !tiada(k.yuran, v => SAH.no(v) && v >= 0 && v < 10) || !tiada(k.sig, v => SAH.no(v) && v >= 0 && v < 300) || !tiada(k.dy, v => SAH.no(v) && v >= 0) || !tiada(k.t, SAH.tarikh)
-      || (k.harga !== null && (!k.t || k.p.length !== 5 || !k.p.every(SAH.no) || k.sen.length !== 5))) return 'kaunter ' + k.kod;
+      || (k.harga !== null && !k.t) || !tiada(k.p, p => p.length === 5 && p.every(v => tiada(v, SAH.no)))) return 'kaunter ' + k.kod;
     for (const x of d.ut) if (!Number.isInteger(x[0]) || !sekali('u' + x[0]) || !SAH.nama(x[1]) || !SAH.nama(x[2]) || !J.includes(x[3])) return 'dana ' + x[0];
     for (const x of d.prs) if (!Number.isInteger(x[0]) || !sekali('p' + x[0]) || !SAH.nama(x[1]) || !SAH.nama(x[2]) || !/^[gmcl]$/.test(x[3]) || !J.includes(x[4])) return 'prs ' + x[0];
     return '';

@@ -24,30 +24,46 @@ def sejarah(kod, mula):
     raise ValueError(ralat)
 
 
+def bersih(ok):
+    """Buang harga tersasar: satu titik yang berbeza lebih 20% daripada median jirannya (5 sebelum dan 5 selepas)."""
+    keluar = []
+    for i, x in enumerate(ok):
+        jiran = [y[3] for y in ok[max(0, i - 5):i] + ok[i + 1:i + 6]]
+        if len(jiran) < 5 or abs(x[3] / statistics.median(jiran) - 1) <= 0.20:
+            keluar.append(x)
+    return keluar
+
+
 def kira(k, sej, hari_ini):
     ok = [x[:6] for x in sej if math.isfinite(x[3]) and x[3] > 0]
     if not ok:
         raise ValueError('tiada harga')
+    if (hari_ini - ok[-1][0]).days > 21:
+        raise ValueError(f'harga terakhir pada {ok[-1][0]}')
     ok, _ = laras_bonus(ok, sej, hari_ini)
-    akhir = ok[-1]
-    if (hari_ini - akhir[0]).days > 14:
-        raise ValueError(f'harga terakhir pada {akhir[0]}')
-    if len(ok) > 1 and abs(akhir[3] / ok[-2][3] - 1) > LOMPAT:
-        raise ValueError('harga berubah terlalu banyak dalam sehari')
-    p, sen = [], []
-    for n in TEMPOH:
-        sasar = akhir[0] - dt.timedelta(days=n)
-        dulu = [x for x in ok if x[0] <= sasar]
-        asas = dulu[-1] if dulu else ok[0]
-        p.append(round((akhir[3] / asas[3] - 1) * 100, 2))
-        sen.append(0 if dulu else 1)
-    c = [x[3] for x in ok[-251:]]
-    r = [math.log(b / a) for a, b in zip(c, c[1:])]
+    akhir, asal = ok[-1], len(ok)
+    ok = bersih(ok)
+    if ok[-1] != akhir:
+        raise ValueError(f'harga terakhir {akhir[3]} jauh daripada harga sebelumnya')
+    # Lompatan besar yang tinggal bermaksud sejarah sebelum tarikh itu tidak boleh dibandingkan dengan harga sekarang.
+    had = LOMPAT if k['aras'] == 5 else 0.20
+    lompat = [i for i in range(1, len(ok)) if abs(ok[i][3] / ok[i - 1][3] - 1) > had]
+    guna = ok[lompat[-1]:] if lompat else ok
+    p = []
+    for n in TEMPOH:                                          # tempoh yang tidak diliputi sepenuhnya dibiarkan kosong, bukan dianggar
+        dulu = [x for x in guna if x[0] <= akhir[0] - dt.timedelta(days=n)]
+        p.append(round((akhir[3] / dulu[-1][3] - 1) * 100, 2) if dulu and (akhir[0] - dulu[-1][0]).days <= n + 21 else None)
+    # Turun naik daripada harga mingguan, kerana ETF yang jarang diurus niaga melantun antara harga beli dan jual setiap hari.
+    minggu = [x[3] for x in guna[::-1][:251:5]][::-1]
+    r = [math.log(b / a) for a, b in zip(minggu, minggu[1:])]
     setahun = akhir[0] - dt.timedelta(days=365)
     agih = sum(x[6] for x in sej if x[0] > setahun and math.isfinite(x[6]))
     urus = [x[0] for x in ok if x[4] > 0]                     # hari terakhir yang benar-benar ada urus niaga
-    return dict(harga=round(akhir[3], 4), p=p, sen=sen, sig=round(statistics.stdev(r) * math.sqrt(245) * 100, 1) if len(r) >= 60 else None,
-                dy=round(agih / akhir[3] * 100, 2), t=(urus[-1] if urus else akhir[0]).isoformat())
+    if asal - len(ok) or lompat or None in p:
+        print(f"::notice title={k['kod']}::{k['nama']}: {asal} hari sejak {sej[0][0]}, {asal - len(ok)} harga tersasar dibuang, lompatan " +
+              (', '.join(f'{ok[i][0]} {ok[i - 1][3]:.3f}>{ok[i][3]:.3f}' for i in lompat[-6:]) or 'tiada') + f', trend {p}')
+    return dict(harga=round(akhir[3], 4), p=p if any(v is not None for v in p) else None, sig=round(statistics.stdev(r) * math.sqrt(49) * 100, 1) if len(r) >= 26 else None,
+                dy=round(agih / akhir[3] * 100, 2) if agih > 0 else None, t=(urus[-1] if urus else akhir[0]).isoformat())
 
 
 def tulis(d, fail):
@@ -65,14 +81,15 @@ def utama(ambil=sejarah, hari_ini=None, jeda=0.4, fail=None):
     for k in d['kaunter']:
         try:
             baharu = kira(k, ambil(k['kod'], hari_ini - dt.timedelta(days=1826 + 20)), hari_ini)
-            ubah = ubah or any(k[x] != v for x, v in baharu.items())
+            ubah = ubah or 'sen' in k or any(k.get(x) != v for x, v in baharu.items())
             k.update(baharu)
+            k.pop('sen', None)
         except Exception as e:                                    # harga lama dikekalkan bersama tarikh asalnya
             gagal.append(f"{k['kod']} {k['nama']}: {e}")
         time.sleep(jeda)
     print(f"ETF dan REIT: {len(d['kaunter']) - len(gagal)} daripada {len(d['kaunter'])} dikemas kini")
     for g in gagal:
-        print('-', g)
+        print('::warning title=Tidak dikemas kini::' + g)
     if ubah:
         d['tarikh'] = max([d['senarai']['tarikh']] + [k['t'] for k in d['kaunter'] if k['t']])
         d['dikemas'] = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')

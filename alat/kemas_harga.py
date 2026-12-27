@@ -7,7 +7,7 @@ Sumber : Yahoo Finance melalui yfinance. Bukan sumber rasmi Bursa Malaysia; untu
 P/E, hasil dividen dan modal pasaran dikira semula daripada harga baharu berbanding harga pada tarikh_asas.
 Data yang meragukan tidak digunakan: harga lama syarikat itu dikekalkan bersama tarikh asalnya.
 """
-import csv, datetime as dt, json, math, os, sys, time
+import csv, datetime as dt, json, math, os, statistics, sys, time
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parent.parent
@@ -65,7 +65,9 @@ def laras_bonus(ok, sej, hari_ini):
         if r > 0.62 or (hari_ini - x[0]).days <= 5 or any(abs((x[0] - t).days) <= 5 for t in pecah):
             continue
         n = min(NISBAH_BONUS, key=lambda n: abs(r / n - 1))
-        if abs(r / n - 1) <= 0.08:
+        # Aras harga 5 hari sebelum dan selepas mesti turut berubah. Jika tidak, ia hanya satu harga tersasar yang pulih semula.
+        aras = statistics.median(y[3] for y in ok[i:i + 5]) / statistics.median(y[3] for y in ok[max(0, i - 5):i])
+        if abs(r / n - 1) <= 0.08 and abs(aras / n - 1) <= 0.15:
             f *= n
             jumpa.append((x[0], n))
     return keluar[::-1], jumpa
