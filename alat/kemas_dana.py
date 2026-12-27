@@ -49,6 +49,8 @@ def kira(k, sej, hari_ini):
     had = LOMPAT if k['aras'] == 5 else 0.20
     lompat = [i for i in range(1, len(ok)) if abs(ok[i][3] / ok[i - 1][3] - 1) > had]
     guna = ok[lompat[-1]:] if lompat else ok
+    if len(ok) < 5 or (lompat and len(ok) - lompat[-1] < 3):
+        raise ValueError(f'harga belum boleh dipercayai: {len(ok)} hari data, terakhir {akhir[3]:.3f} pada {akhir[0]}')
     p = []
     for n in TEMPOH:                                          # tempoh yang tidak diliputi sepenuhnya dibiarkan kosong, bukan dianggar
         dulu = [x for x in guna if x[0] <= akhir[0] - dt.timedelta(days=n)]
