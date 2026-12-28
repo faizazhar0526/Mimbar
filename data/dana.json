@@ -2,7 +2,7 @@
  "versi": 1,
  "jenis": "dana",
  "tarikh": "2026-12-28",
- "dikemas": "2026-12-28T02:32:37Z",
+ "dikemas": "2026-12-28T03:35:19Z",
  "sumber": "Yahoo Finance",
  "senarai": {"sumber": "SC", "tarikh": "2026-10-31"},
  "kaunter": [
@@ -12,13 +12,13 @@
   {"kod":"0825EA","j":"etf","nama":"Eq8 MSCI SEA Islamic Dividend","jejak":["Syarikat patuh syariah berdividen tinggi di Asia Tenggara","Shariah-compliant, higher-dividend companies in Southeast Asia"],"yuran":0.755,"yuranT":"2026-10-17","aras":4,"tumpu":0,"fx":1,"harga":0.57,"p":[-0.87,-22.45,-21.38,-22.97,null],"sig":24.1,"dy":null,"t":"2026-12-11"},
   {"kod":"0827EA","j":"etf","nama":"Eq8 Dow Jones U.S. Titans 50","jejak":["50 syarikat patuh syariah terbesar di Amerika Syarikat","The 50 largest Shariah-compliant companies in the United States"],"yuran":0.48,"yuranT":"2026-06-15","aras":4,"tumpu":0,"fx":1,"harga":3.79,"p":[2.43,-5.01,1.61,6.16,71.11],"sig":20.4,"dy":null,"t":"2026-12-23"},
   {"kod":"0838EA","j":"etf","nama":"VP-DJ Shariah China A-Shares 100","jejak":["100 syarikat patuh syariah di China","100 Shariah-compliant companies in China"],"yuran":0.7,"yuranT":"2026-06-15","aras":4,"tumpu":1,"fx":1,"harga":0.85,"p":[-15.84,-23.42,-29.17,null,null],"sig":54.5,"dy":null,"t":"2026-12-28"},
-  {"kod":"0828EA","j":"etf","nama":"TradePlus Shariah Gold Tracker","jejak":["Harga emas, disokong oleh emas fizikal","The price of gold, backed by physical gold"],"yuran":0.76,"yuranT":"2026-10-17","aras":4,"tumpu":1,"fx":1,"harga":4.62,"p":[0.22,-11.15,-9.41,-17.79,92.5],"sig":25.9,"dy":null,"t":"2026-12-28"},
+  {"kod":"0828EA","j":"etf","nama":"TradePlus Shariah Gold Tracker","jejak":["Harga emas, disokong oleh emas fizikal","The price of gold, backed by physical gold"],"yuran":0.76,"yuranT":"2026-10-17","aras":4,"tumpu":1,"fx":1,"harga":4.59,"p":[-0.43,-11.73,-10.0,-18.33,91.25],"sig":25.9,"dy":null,"t":"2026-12-28"},
   {"kod":"0840EA","j":"etf","nama":"Halogen Shariah Bitcoin","jejak":["Harga Bitcoin","The price of Bitcoin"],"yuran":0.84,"yuranT":"2026-11-27","aras":5,"tumpu":1,"fx":1,"harga":null,"p":null,"sig":null,"dy":null,"t":null},
-  {"kod":"5106","j":"reit","nama":"Axis REIT","jejak":["Gudang, kilang dan pejabat di Malaysia","Warehouses, factories and offices in Malaysia"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":1.78,"p":[3.49,-1.11,-9.64,-7.29,-5.32],"sig":20.1,"dy":5.56,"t":"2026-12-28"},
+  {"kod":"5106","j":"reit","nama":"Axis REIT","jejak":["Gudang, kilang dan pejabat di Malaysia","Warehouses, factories and offices in Malaysia"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":1.79,"p":[4.07,-0.56,-9.14,-6.77,-4.79],"sig":20.2,"dy":5.53,"t":"2026-12-28"},
   {"kod":"5307","j":"reit","nama":"AME REIT","jejak":["Hartanah perindustrian","Industrial property"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":1.4,"p":[-2.1,-12.5,-9.68,-13.04,null],"sig":17.0,"dy":6.11,"t":"2026-12-24"},
   {"kod":"5116","j":"reit","nama":"Al-’Aqar Healthcare REIT","jejak":["Hospital dan hartanah kesihatan","Hospitals and healthcare property"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":1.16,"p":[0.87,0.0,-0.85,-10.08,1.75],"sig":10.9,"dy":6.57,"t":"2026-12-28"},
   {"kod":"5269","j":"reit","nama":"Al-Salam REIT","jejak":["Pusat beli-belah, pejabat dan hartanah komersial","Shopping centres, offices and commercial property"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":0.48,"p":[0.0,-22.58,-12.73,-2.04,1.05],"sig":26.2,"dy":7.04,"t":"2026-12-24"},
-  {"kod":"5235SS","j":"reit","nama":"KLCCP Stapled Group","jejak":["Pejabat, pusat beli-belah dan hotel di KLCC","Offices, a shopping centre and a hotel at KLCC"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":7.99,"p":[-2.32,-4.31,-12.49,-9.2,20.51],"sig":14.8,"dy":5.91,"t":"2026-12-28"}
+  {"kod":"5235SS","j":"reit","nama":"KLCCP Stapled Group","jejak":["Pejabat, pusat beli-belah dan hotel di KLCC","Offices, a shopping centre and a hotel at KLCC"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":8.06,"p":[-1.47,-3.47,-11.72,-8.41,21.57],"sig":14.8,"dy":5.86,"t":"2026-12-28"}
  ],
  "prs": [
   [1,"Hong Leong PRS Islamic Growth Fund","Hong Leong","g","ekuiti",0],
