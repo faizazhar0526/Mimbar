@@ -2,7 +2,7 @@
  "versi": 1,
  "jenis": "dana",
  "tarikh": "2026-12-30",
- "dikemas": "2026-12-30T02:30:39Z",
+ "dikemas": "2026-12-30T03:35:27Z",
  "sumber": "Yahoo Finance",
  "senarai": {"sumber": "SC", "tarikh": "2026-10-31"},
  "kaunter": [
@@ -14,11 +14,11 @@
   {"kod":"0838EA","j":"etf","nama":"VP-DJ Shariah China A-Shares 100","jejak":["100 syarikat patuh syariah di China","100 Shariah-compliant companies in China"],"yuran":0.7,"yuranT":"2026-06-15","aras":4,"tumpu":1,"fx":1,"harga":0.85,"p":[-15.84,-23.42,-29.17,null,null],"sig":67.9,"dy":null,"t":"2026-12-28"},
   {"kod":"0828EA","j":"etf","nama":"TradePlus Shariah Gold Tracker","jejak":["Harga emas, disokong oleh emas fizikal","The price of gold, backed by physical gold"],"yuran":0.76,"yuranT":"2026-10-17","aras":4,"tumpu":1,"fx":1,"harga":4.54,"p":[-1.94,-14.02,-9.56,-16.54,90.76],"sig":23.1,"dy":null,"t":"2026-12-30"},
   {"kod":"0840EA","j":"etf","nama":"Halogen Shariah Bitcoin","jejak":["Harga Bitcoin","The price of Bitcoin"],"yuran":0.84,"yuranT":"2026-11-27","aras":5,"tumpu":1,"fx":1,"harga":3.4,"p":null,"sig":null,"dy":null,"t":"2026-12-30"},
-  {"kod":"5106","j":"reit","nama":"Axis REIT","jejak":["Gudang, kilang dan pejabat di Malaysia","Warehouses, factories and offices in Malaysia"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":1.8,"p":[0.56,-0.55,-7.69,-6.74,-5.26],"sig":15.0,"dy":5.5,"t":"2026-12-30"},
-  {"kod":"5307","j":"reit","nama":"AME REIT","jejak":["Hartanah perindustrian","Industrial property"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":1.41,"p":[-0.7,-11.88,-9.03,-15.06,null],"sig":19.3,"dy":6.07,"t":"2026-12-30"},
-  {"kod":"5116","j":"reit","nama":"Al-’Aqar Healthcare REIT","jejak":["Hospital dan hartanah kesihatan","Hospitals and healthcare property"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":1.16,"p":[0.0,0.87,0.0,-9.38,0.87],"sig":14.4,"dy":6.57,"t":"2026-12-30"},
+  {"kod":"5106","j":"reit","nama":"Axis REIT","jejak":["Gudang, kilang dan pejabat di Malaysia","Warehouses, factories and offices in Malaysia"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":1.81,"p":[1.12,0.0,-7.18,-6.22,-4.74],"sig":15.2,"dy":5.47,"t":"2026-12-30"},
+  {"kod":"5307","j":"reit","nama":"AME REIT","jejak":["Hartanah perindustrian","Industrial property"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":1.42,"p":[0.0,-11.25,-8.39,-14.46,null],"sig":19.4,"dy":6.03,"t":"2026-12-30"},
+  {"kod":"5116","j":"reit","nama":"Al-’Aqar Healthcare REIT","jejak":["Hospital dan hartanah kesihatan","Hospitals and healthcare property"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":1.15,"p":[-0.86,0.0,-0.86,-10.16,0.0],"sig":14.3,"dy":6.63,"t":"2026-12-30"},
   {"kod":"5269","j":"reit","nama":"Al-Salam REIT","jejak":["Pusat beli-belah, pejabat dan hartanah komersial","Shopping centres, offices and commercial property"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":0.48,"p":[-3.03,-17.95,-15.04,-2.04,-8.57],"sig":30.7,"dy":7.04,"t":"2026-12-29"},
-  {"kod":"5235SS","j":"reit","nama":"KLCCP Stapled Group","jejak":["Pejabat, pusat beli-belah dan hotel di KLCC","Offices, a shopping centre and a hotel at KLCC"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":8.2,"p":[-1.56,-3.76,-8.38,-6.39,25.19],"sig":10.3,"dy":5.76,"t":"2026-12-30"}
+  {"kod":"5235SS","j":"reit","nama":"KLCCP Stapled Group","jejak":["Pejabat, pusat beli-belah dan hotel di KLCC","Offices, a shopping centre and a hotel at KLCC"],"yuran":null,"yuranT":null,"aras":4,"tumpu":1,"fx":0,"harga":8.29,"p":[-0.48,-2.7,-7.37,-5.37,26.56],"sig":10.6,"dy":5.69,"t":"2026-12-30"}
  ],
  "prs": [
   [1,"Hong Leong PRS Islamic Growth Fund","Hong Leong","g","ekuiti",0],
